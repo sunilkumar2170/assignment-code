@@ -12,63 +12,55 @@ const benefits = [
 
 const BenefitGrid = () => {
   return (
-    <section className="relative py-32 px-6 bg-gradient-to-b from-neutral-50 to-white overflow-hidden">
-      {/* Soft Floating Orbs */}
+    <section className="relative py-24 px-6 bg-[#0A0E19] overflow-hidden">
+      {/* Subtle Glow */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-orange-300/30 rounded-full blur-3xl -translate-x-1/2 translate-y-1/4" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-300/30 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-amber-400/5 rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto text-center">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
           viewport={{ once: true }}
+          className="space-y-6"
         >
-          <h2 className="text-5xl md:text-7xl font-black tracking-tight">
-            Why PopClozet is <br />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-blue-600">
+          <h2 className="text-5xl sm:text-6xl md:text-7xl font-black leading-tight">
+            Why PopClozet is<br />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-200 to-amber-100">
               Future of Fashion
             </span>
           </h2>
-          <p className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto font-light">
+          <p className="text-xl text-slate-400 max-w-3xl mx-auto">
             A smarter way to look amazing—without the clutter, cost or effort.
           </p>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            viewport={{ once: true }}
-            className="h-1 w-32 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mt-8 rounded-full"
-          />
         </motion.div>
 
-        <div className="mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {benefits.map((item, i) => {
             const Icon = item.icon;
             return (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 80 }}
+                initial={{ opacity: 0, y: 60 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.2, duration: 0.8 }}
+                transition={{ delay: i * 0.15 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -12, scale: 1.05 }}
-                className="group relative bg-white/70 backdrop-blur-2xl border border-gray-200/50 rounded-3xl p-10 shadow-xl hover:shadow-2xl transition-all duration-500"
+                whileHover={{ y: -10 }}
+                className="group relative"
               >
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 blur-3xl transition-opacity" />
-
-                <div className="relative w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl p-5 shadow-xl">
-                  <Icon className="w-full h-full text-white" />
+                <div className="absolute -inset-2 bg-gradient-to-br from-amber-500/20 to-transparent rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition" />
+                <div className="relative bg-white/4 backdrop-blur-3xl border border-white/10 rounded-3xl p-8 h-full text-center">
+                  <div className="w-20 h-20 mx-auto bg-gradient-to-br from-amber-400 to-amber-300 rounded-2xl p-4 shadow-xl">
+                    <Icon className="w-full h-full text-black" />
+                  </div>
+                  <h3 className="mt-6 text-xl md:text-2xl font-bold text-white group-hover:text-amber-300 transition">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-slate-400 text-sm md:text-base leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-
-                <h3 className="mt-8 text-2xl font-bold text-gray-900 group-hover:text-purple-600 transition-colors">
-                  {item.title}
-                </h3>
-                <p className="mt-4 text-gray-600 leading-relaxed">
-                  {item.description}
-                </p>
               </motion.div>
             );
           })}
