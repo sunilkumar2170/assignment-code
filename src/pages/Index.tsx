@@ -10,6 +10,7 @@ import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import heroImage from "@/assets/trendy-outfits.webp";
 import { toast } from "sonner";
+import AIStylist from "@/components/ai stylish";
 
 type TestimonialDetails = {
   [key: string]: iTestimonial & { id: string };
@@ -144,6 +145,8 @@ const Index = () => {
 
       {/* Final CTA */}
       <FinalCTA />
+      <AIStylist/>
+      
 
       {/* Footer */}
       <Footer />

@@ -1,58 +1,75 @@
-import { Sparkles, Clock, Leaf, Shirt } from "lucide-react";
+"use client";
+
+import { motion } from "framer-motion";
+import { Sparkles, Shirt, Clock, Leaf } from "lucide-react";
 
 const benefits = [
-  {
-    icon: Sparkles,
-    title: "Event-Ready 'Pop Looks'",
-    description:
-      "Got a date, party, or fest? Rent a complete, stylist-approved outfit with one tap. Your 'go-to' look for any event.",
-  },
-  {
-    icon: Shirt,
-    title: "The 'Mix & Match' Closet",
-    description:
-      "Just need a new top? Browse thousands of individual pieces to complete the look you already have. Total creative freedom.",
-  },
-  {
-    icon: Clock,
-    title: "Rent It ASAP",
-    description:
-      "Your plans are spontaneous, so we are too. Your outfit arrives at your door—fresh, clean, and ready to wear—in 60 minutes.",
-  },
-  {
-    icon: Leaf,
-    title: "Smart, Simple, Sustainable",
-    description:
-      "Look amazing for 10-15% of the retail price. When you're done, just use the free return bag. We handle all the dry cleaning.",
-  },
+  { icon: Sparkles, title: "Event-Ready Pop Looks", description: "Stylist-curated outfits for dates, parties & fests—delivered instantly whenever you need them." },
+  { icon: Shirt, title: "Mix, Match & Express", description: "Choose from thousands of tops, jackets & unique pieces to create your exact vibe." },
+  { icon: Clock, title: "Delivered in 60 Minutes", description: "Your outfit arrives fresh, clean & ready to wear—faster than ordering food." },
+  { icon: Leaf, title: "Smart & Sustainable", description: "Look amazing for 10–15% of retail price. We handle cleaning & returns for free." },
 ];
 
 const BenefitGrid = () => {
   return (
-    <section id="benefits" className="py-16 md:py-24 px-4 bg-background">
-      <div className="container mx-auto max-w-7xl">
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-headline text-center mb-12 md:mb-20">
-          Your Endless Closet, Explained.
-        </h2>
+    <section className="relative py-32 px-6 bg-gradient-to-b from-neutral-50 to-white overflow-hidden">
+      {/* Soft Floating Orbs */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 w-96 h-96 bg-orange-300/30 rounded-full blur-3xl -translate-x-1/2 translate-y-1/4" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-300/30 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3" />
+      </div>
 
-        <div className="flex flex-col md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon;
+      <div className="relative z-10 max-w-7xl mx-auto text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-5xl md:text-7xl font-black tracking-tight">
+            Why PopClozet is <br />
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-blue-600">
+              Future of Fashion
+            </span>
+          </h2>
+          <p className="mt-6 text-xl text-gray-600 max-w-3xl mx-auto font-light">
+            A smarter way to look amazing—without the clutter, cost or effort.
+          </p>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            viewport={{ once: true }}
+            className="h-1 w-32 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mt-8 rounded-full"
+          />
+        </motion.div>
+
+        <div className="mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {benefits.map((item, i) => {
+            const Icon = item.icon;
             return (
-              <div
-                key={index}
-                className="group text-center space-y-4 md:space-y-5 p-6 md:p-8 rounded-2xl md:rounded-3xl bg-card shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-2 border border-border/50"
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 80 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.2, duration: 0.8 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -12, scale: 1.05 }}
+                className="group relative bg-white/70 backdrop-blur-2xl border border-gray-200/50 rounded-3xl p-10 shadow-xl hover:shadow-2xl transition-all duration-500"
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-xl md:rounded-2xl bg-primary/15 group-hover:bg-primary/25 transition-colors">
-                  <Icon className="w-8 h-8 md:w-10 md:h-10 text-primary" />
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 blur-3xl transition-opacity" />
+
+                <div className="relative w-20 h-20 mx-auto bg-gradient-to-br from-purple-500 to-blue-600 rounded-2xl p-5 shadow-xl">
+                  <Icon className="w-full h-full text-white" />
                 </div>
-                <h3 className="text-lg md:text-xl font-bold text-headline">
-                  {benefit.title}
+
+                <h3 className="mt-8 text-2xl font-bold text-gray-900 group-hover:text-purple-600 transition-colors">
+                  {item.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-base">
-                  {benefit.description}
+                <p className="mt-4 text-gray-600 leading-relaxed">
+                  {item.description}
                 </p>
-              </div>
+              </motion.div>
             );
           })}
         </div>

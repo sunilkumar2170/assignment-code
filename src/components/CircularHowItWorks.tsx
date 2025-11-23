@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const CircularHowItWorks = () => {
   const steps = [
     {
@@ -21,18 +23,24 @@ const CircularHowItWorks = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-16 md:py-24 px-4 bg-background">
-      <div className="container mx-auto max-w-4xl">
-        <div className="hidden md:block relative w-full max-w-md mx-auto aspect-square">
-          {/* Circular path */}
-          <div className="absolute inset-0 rounded-full border-2 border-gray-200"></div>
-          
-          {/* Central recycle symbol */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 flex items-center justify-center">
+    <section id="how-it-works" className="py-20 md:py-28 px-8 bg-slate-50">
+      <div className="container mx-auto max-w-5xl">
+
+        {/* Desktop View */}
+        <div className="hidden md:block relative w-full max-w-lg mx-auto aspect-square">
+          {/* Outer Circle */}
+          <div className="absolute inset-0 rounded-full border-2 border-slate-300 shadow-inner"></div>
+
+          {/* Rotating Icon */}
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 flex items-center justify-center"
+          >
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#16a34a"
+              stroke="#10b981"
               strokeWidth="1.5"
               className="w-full h-full"
             >
@@ -41,82 +49,100 @@ const CircularHowItWorks = () => {
               <path d="M7 12L5 10M7 12L5 14" />
               <path d="M17 12L19 14M17 12L19 10" />
             </svg>
-          </div>
+          </motion.div>
 
-          {/* Curved arrows following the circular path */}
+          {/* Arrows */}
           <svg className="absolute inset-0 w-full h-full -rotate-30" viewBox="0 0 200 200">
             <defs>
               <marker
                 id="arrowhead"
-                markerWidth="10"
-                markerHeight="10"
+                markerWidth="12"
+                markerHeight="12"
                 refX="9"
                 refY="3"
                 orient="auto"
               >
-                <polygon points="0 0, 10 3, 0 6" fill="#16a34a" />
+                <polygon points="0 0, 12 3, 0 6" fill="#10b981" />
               </marker>
             </defs>
-            {/* Arrow from Step 1 to Step 2 */}
+
             <path
               d="M 100 20 A 70 70 0 0 1 160 130"
               fill="none"
-              stroke="#16a34a"
-              strokeWidth="2"
+              stroke="#10b981"
+              strokeWidth="3"
               markerEnd="url(#arrowhead)"
             />
-            {/* Arrow from Step 2 to Step 3 */}
             <path
               d="M 160 135 A 70 70 0 0 1 40 135"
               fill="none"
-              stroke="#16a34a"
-              strokeWidth="2"
+              stroke="#10b981"
+              strokeWidth="3"
               markerEnd="url(#arrowhead)"
             />
-            {/* Arrow from Step 3 to Step 1 */}
             <path
               d="M 35 130 A 70 70 0 0 1 95 20"
               fill="none"
-              stroke="#16a34a"
-              strokeWidth="2"
+              stroke="#10b981"
+              strokeWidth="3"
               markerEnd="url(#arrowhead)"
             />
           </svg>
 
-          {/* Steps positioned around the circle */}
+          {/* Circular Steps */}
           {steps.map((step, index) => (
             <div
               key={index}
-              className={`absolute ${step.position} text-center max-w-[200px]`}
+              className={`absolute ${step.position} text-center max-w-[220px]`}
             >
-              <div className="bg-background p-5 rounded-lg shadow-sm">
-                <div className="text-5xl font-bold text-primary/60 mb-2">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.2,
+                  ease: "easeOut",
+                }}
+                viewport={{ once: true }}
+                className="bg-white/90 backdrop-blur-xl p-6 rounded-2xl shadow-lg border border-slate-200/50"
+              >
+                <div className="text-6xl font-bold text-emerald-600/70 mb-3">
                   {step.number}
                 </div>
-                <h3 className="text-xl font-bold text-headline mb-2">
+                <h3 className="text-2xl font-bold text-slate-900 mb-3">
                   {step.title}
                 </h3>
-                <p className="text-base text-muted-foreground leading-relaxed">{step.description}</p>
-              </div>
+                <p className="text-slate-600 text-lg leading-relaxed">
+                  {step.description}
+                </p>
+              </motion.div>
             </div>
           ))}
         </div>
 
-        {/* Mobile Version - Stacked */}
-        <div className="md:hidden space-y-6">
+        {/* Mobile Version */}
+        <div className="md:hidden space-y-8">
           {steps.map((step, index) => (
-            <div
+            <motion.div
               key={index}
-              className="text-center space-y-3 p-6 rounded-2xl bg-card shadow-card border border-border/50"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: index * 0.1,
+                ease: "easeOut",
+              }}
+              viewport={{ once: true }}
+              className="text-center space-y-4 p-8 rounded-3xl bg-white/90 backdrop-blur-xl shadow-lg border border-slate-200/50"
             >
-              <div className="text-4xl font-bold text-primary/60">
+              <div className="text-5xl font-bold text-emerald-600/70">
                 {step.number}
               </div>
-              <h3 className="text-xl font-bold text-headline">
-                {step.title}
-              </h3>
-              <p className="text-base text-muted-foreground leading-relaxed">{step.description}</p>
-            </div>
+              <h3 className="text-2xl font-bold text-slate-900">{step.title}</h3>
+              <p className="text-slate-600 text-lg leading-relaxed">
+                {step.description}
+              </p>
+            </motion.div>
           ))}
         </div>
       </div>

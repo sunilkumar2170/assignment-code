@@ -1,62 +1,69 @@
-import {
-  CustomAccordion,
-  CustomAccordionItem,
-  CustomAccordionTrigger,
-  CustomAccordionContent,
-} from "@/components/ui/custom-faq-accordion";
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 
 const faqs = [
-  {
-    question: "How does the 60-minute delivery work?",
-    answer:
-      "Once you place your order, our team picks, quality-checks, and packs your outfit from our local micro-warehouse. We partner with reliable delivery services to ensure your outfit arrives within 60 minutes. You'll get real-time tracking so you know exactly when it's arriving!",
-  },
-  {
-    question: "What about hygiene and cleaning?",
-    answer:
-      "Every single outfit is professionally dry-cleaned and sanitized after each rental. We use eco-friendly cleaning methods and seal each item in a protective bag. Your outfit will arrive fresh, clean, and ready to wear - it's like getting brand new clothes every time.",
-  },
-  {
-    question: "What if I spill something or damage an item?",
-    answer:
-      "Life happens! Minor wear and tear is completely covered - that's normal use. For accidental stains or damage, we have a simple damage protection fee (much cheaper than buying the item). Just let us know what happened when you return it, and we'll take care of the rest.",
-  },
-  {
-    question: "How long is a standard rental?",
-    answer:
-      "Our standard rental is 48 hours, giving you plenty of time to wear and enjoy your outfit. Need it longer? You can easily extend your rental through the app. We'll arrange a convenient pickup time when you're done - no washing required!",
-  },
-  {
-    question: "Is this really more sustainable than buying?",
-    answer:
-      "Absolutely! By sharing clothes instead of everyone buying their own, we dramatically reduce fashion waste and overproduction. One outfit can be worn by dozens of people instead of sitting in a closet unused. Plus, our eco-friendly cleaning process and local delivery minimize environmental impact.",
-  },
-  {
-    question: "What happens if my outfit doesn't fit?",
-    answer:
-      "We understand that fit is everything, and we've designed our service to solve this. Our goal is to ensure you look and feel amazing, with zero stress.",
-  },
+  { q: "How does 60-minute delivery work?", a: "Your outfit is prepared from nearby micro-warehouses and delivered fresh within the hour..." },
+  { q: "What about cleaning & hygiene?", a: "Every piece is professionally dry-cleaned, steamed, and sealed after each use." },
+  { q: "What if I damage something?", a: "Accidents happen. Our protection plan covers you." },
+  { q: "How long can I keep an outfit?", a: "48 hours standard. Extend anytime from the app." },
 ];
 
 const FAQ = () => {
-  return (
-    <section id="faq" className="py-16 md:py-20 px-4 bg-background">
-      <div className="container mx-auto max-w-3xl">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-headline text-center mb-3 md:mb-4">
-          Got Questions? We've Got Answers.
-        </h2>
-        <p className="text-muted-foreground text-center mb-8 md:mb-12 text-base md:text-lg">
-          Everything you need to know about Popclozet
-        </p>
+  const [open, setOpen] = useState(0);
 
-        <CustomAccordion type="single" collapsible defaultValue="item-0" className="space-y-6">
-          {faqs.map((faq, index) => (
-            <CustomAccordionItem key={index} value={`item-${index}`}>
-              <CustomAccordionTrigger>{faq.question}</CustomAccordionTrigger>
-              <CustomAccordionContent>{faq.answer}</CustomAccordionContent>
-            </CustomAccordionItem>
+  return (
+    <section className="py-32 px-6 bg-[#0A0E1A]">
+      <div className="max-w-4xl mx-auto text-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          className="text-5xl md:text-6xl font-black text-white"
+        >
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-200 to-violet-300">
+            Everything You
+          </span>
+          <br />
+          Need to Know
+        </motion.h2>
+
+        <div className="mt-16 space-y-6">
+          {faqs.map((faq, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+              className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden"
+            >
+              <button
+                onClick={() => setOpen(open === i ? -1 : i)}
+                className="w-full px-8 py-6 text-left flex justify-between items-center hover:bg-white/5 transition"
+              >
+                <span className="text-xl font-medium text-white">{faq.q}</span>
+                <motion.div animate={{ rotate: open === i ? 180 : 0 }}>
+                  <ChevronDown className="w-6 h-6 text-amber-300" />
+                </motion.div>
+              </button>
+              <AnimatePresence>
+                {open === i && (
+                  <motion.div
+                    initial={{ height: 0 }}
+                    animate={{ height: "auto" }}
+                    exit={{ height: 0 }}
+                    transition={{ duration: 0.4 }}
+                  >
+                    <div className="px-8 pb-8 text-gray-400 leading-relaxed">
+                      {faq.a}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
           ))}
-        </CustomAccordion>
+        </div>
       </div>
     </section>
   );
